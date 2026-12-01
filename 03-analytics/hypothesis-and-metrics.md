@@ -1,17 +1,40 @@
-# Hypothesis & Success Metrics
+# Hypothesis & Success Metrics (Module 3)
 
-> **Module 3 · ★ Deliverable 3.** Repo file `03-analytics/hypothesis-and-metrics.md` — part of your submission.
-> Do the lab in the **Module 3 · Exercise Guide** (linked from the Module 3 deck), then click **⬇ Download .md** — it saves as this exact file. Commit it here.
-> It feeds the **Problem, Value & Hypothesis** slide of your Module 6 final deck.
+## Pre-work · Hypothesis check
+- **Role , who you are solving for (from M2):** A frontline fleet dispatcher responsible for assigning and reassigning delivery routes, monitoring driver progress, coordinating daily operations and managing delivery exceptions.
+- **Goal , what this user is ultimately trying to achieve:** Coordinate delivery operations quickly and accurately through a single, reliable platform without spending unnecessary time on manual communication, follow-ups and administrative work.
+- **Friction / moment of misery , the specific pain blocking their goal:** Route reassignments take 8–15 minutes to reach drivers, and delivery status updates lag by 20–60 minutes on the dispatcher dashboard. This makes operational information unreliable. (UXR-02, UXR-09, BUG-2044, BUG-2072)
+- **Current workaround , the external tool or manual process they rely on (M2):** Dispatchers rely on WhatsApp, manual communication and repeated follow-ups with drivers to communicate route changes and obtain accurate delivery status updates instead of relying solely on RouteLogic.
+- **Problem Hook , your one-sentence framing of the business crisis (M1):** We must protect enterprise customer retention and market share by addressing complex workflows, unreliable application performance and delayed operational updates that force frontline logistics coordinators to rely on manual workarounds instead of managing logistics operations efficiently within RouteLogic.
+- **Value Proposition , the outcome your initiative promised to deliver (M1):** For frontline logistics coordinators, RouteLogic Velocity will enable faster, simpler and more reliable execution of daily operations, reducing administrative effort and dependency on external tools without compromising essential enterprise logistics capabilities. This initiative is urgent because poor frontline adoption and loss of operational trust are putting enterprise renewals at risk and prompting customers to evaluate simpler competitors.
 
-## Finalized product hypothesis
+## Read your data snapshots
+- **Does the funnel data confirm your M2 friction point, or does it tell a different story? Note where the numbers align with the qualitative pain you found and where they diverge.:** _(not filled in)_
+- **Do the retention patterns align with the workaround your M2 persona used to find content? Note what the Mo. 0→1 drop suggests about the onboarding experience your persona described as frustrating.:** _(not filled in)_
+- **Does the LTV gap and the content mix (61% trending for Wanderers) confirm the moment of misery your persona described? Note which segment your persona is in and whether the data confirms their pain.:** _(not filled in)_
+- **Does the low adoption confirm your persona is burdened by tools they don’t use? Note whether the low scheduling adoption (42%) for coordinators matches your M2 moment of misery.:** The data partially supports our findings. Coordinators heavily rely on the Live Dispatch Board (91%) and Route Optimizer (85%), reinforcing the importance of reliable core workflows. However, low Shift Scheduling adoption (42%) does not directly match our M2 moment of misery, which focused on delayed synchronization and manual coordination. Low adoption alone does not prove that unused features create an administrative burden.
+- **Does the workflow data match the manual process or hack you documented in M2? Note whether the specific drop-offs or time gaps explain why your persona avoids the digital tool.:** The workflow data partially confirms our findings around manual workarounds and operational inefficiency. However, it reveals that compliance checks are the largest measurable bottleneck, taking 14.6 minutes against a 3-minute benchmark. Workflow completion drops from 71% at route assignment to 48% at compliance checks, with only 18% reaching daily reporting. While our original findings focused on synchronization delays and WhatsApp dependency, the data reveals a broader workflow efficiency problem that requires further investigation.
+- **Look at the CSAT heatmap. Which specific cell most directly maps to your persona’s friction? Note how the NPS trend justifies the urgency of your M1 Problem Hook.:** Although our original friction focused on dispatch synchronization, coordinators rate Core Dispatch relatively highly at 4.1/5. Compliance scores significantly lower at 2.2/5, and Reporting scores only 1.3/5, indicating broader administrative friction. Coordinator NPS has declined from +18 to −12, while daily time lost to manual workarounds has increased from approximately 9 to 31 minutes. With 4 out of 5 churned accounts citing complexity, the data reinforces the urgency of our Problem Hook and suggests that we should prioritize administrative workflow efficiency alongside operational reliability.
 
-> Based on [qual + quant evidence], I believe that [solving X] for [persona] will result in [outcome], as measured by a [X%] change in [success metric]. I will protect [guardrail metric] and make a go/no-go decision after [decision window].
+## Step 3 · Craft your hypothesis
+- **Qualitative evidence (from M2) , quote the specific friction / moment of misery for your persona:** “I reassign a route and the driver doesn't see it for ten, fifteen minutes. By then they've driven the wrong way. We keep a WhatsApp group as the real system.” (UXR-02)
 
-## Success metrics
+“A stop shows 'in progress' when it was delivered an hour ago. I can't trust the board.” (UXR-09)
+- **Quantitative evidence (from M3) , name the metric or data point that confirms the pain; cite the number:** Coordinators lose 31 minutes daily to manual workarounds, compared to approximately 9 minutes two years ago. Compliance checks take 14.6 minutes against a 3-minute benchmark, while workflow completion drops from 71% at route assignment to 48% at compliance checks. Coordinator NPS has declined from +18 to −12, and 4 out of 5 accounts citing churn reasons identify complexity.
+- **Persona , role, goal, and the friction you confirmed in the reconciliation steps:** A frontline fleet dispatcher responsible for coordinating daily delivery operations quickly and accurately. The persona struggles with administrative inefficiencies, particularly time-consuming compliance checks, complex workflows and unreliable operational updates, resulting in manual workarounds and lost productivity.
+- **Problem you are solving , one sentence describing the specific friction this initiative removes:** Frontline fleet dispatchers lose valuable operational time due to inefficient administrative workflows, particularly compliance checks, which take 14.6 minutes against a 3-minute benchmark, alongside unreliable operational updates that drive manual workarounds.
+- **Strategic outcome , what behaviour change do you expect, and how does it map to retention / revenue / churn?:** Fleet dispatchers complete daily administrative and operational workflows within RouteLogic instead of relying on external tools and manual workarounds. This will aim to reduce time lost to administrative tasks, improve frontline adoption, restore operational trust and contribute to enterprise customer retention.
+- **Primary success metric (initiative signal) , the leading indicator that tells you the gap is closing:** Reduce the average compliance check completion time by at least 50%, from the current baseline of 14.6 minutes to 7.3 minutes or less, without compromising compliance accuracy.
+- **Guardrail metric (product signal) , the metric that must NOT drop; it protects your existing base:** Maintain compliance check accuracy and completeness at or above the existing baseline while reducing completion time. Faster workflows must not result in missed mandatory checks, inaccurate records or increased compliance violations.
+- **Decision window , how much time or data before you scale, pivot, or kill? minimum threshold to proceed?:** Run a four-week pilot with a representative group of fleet dispatchers. Scale if average compliance check completion time decreases by at least 50% to 7.3 minutes or less, without reducing compliance accuracy or completeness. Pivot if improvement falls below the target, and stop the proposed solution if compliance accuracy deteriorates or no meaningful improvement is observed.
+- **Draft your full hypothesis sentence , one to three sentences; quote the metric, name the persona, name the outcome:** Based on 31 minutes of daily time lost to manual workarounds and compliance checks taking 14.6 minutes against a 3-minute benchmark, I believe that simplifying compliance workflows for fleet dispatchers will reduce administrative effort and improve product adoption, contributing to enterprise customer retention.
 
-| Metric | Type | Target | Why it matters |
-|---|---|---|---|
-| _North-star_ | | _____ | _____ |
-| _Leading indicator_ | | _____ | _____ |
-| _Guardrail_ | | _____ | _____ |
+Success will be measured by a 50% reduction in average compliance check completion time, from 14.6 to 7.3 minutes or less, while maintaining compliance accuracy and completeness.
+
+We will make a go/no-go decision after a four-week pilot.
+
+Based on user research showing WhatsApp dependency, route reassignment delays of 8–15 minutes and delivery status delays of 20–60 minutes, I believe that improving real-time synchronization for fleet dispatchers will reduce manual coordination and restore operational trust, improving frontline adoption.
+
+Success will be measured by at least a 50% reduction in average route reassignment propagation time, while maintaining route assignment accuracy and system reliability.
+
+We will make a go/no-go decision after a four-week pilot.
